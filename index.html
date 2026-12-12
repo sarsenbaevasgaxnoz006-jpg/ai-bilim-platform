@@ -56,8 +56,20 @@ footer{max-width:980px;margin:0 auto 24px;padding:0 14px;color:var(--muted);font
 
   
 </select></div>  
-<div class="field"><label id="gradeLabel" for="grade">Sinf</label><select id="grade"></select></div>  
-<div class="field"><label id="subjectLabel" for="subject">Fan</label><select id="subject"></select></div>  
+<div class="field">
+  <label id="langLabel" for="language">Til / Language</label>
+
+  <div style="position:relative;">
+    <select id="language">
+      <option value="uz">🇺🇿 O‘zbekcha</option>
+      <option value="kaa">Qoraqalpoqcha</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="tr">🇹🇷 Türkçe</option>
+      <option value="en">🇬🇧 English</option>
+    </select>
+  </div>
+</div>
+
 <div class="actions"><button class="secondary" id="speakWelcome">🔊 <span id="listenLabel">Ovozli tanishtirish</span></button></div>  
 <p class="hint" id="sideHint">Tilni tanlang. AI Ustoz shu tilda javob berishga harakat qiladi. Ovoz imkoniyati qurilmangiz va brauzeringizga bog‘liq.</p>  
 </aside>  
