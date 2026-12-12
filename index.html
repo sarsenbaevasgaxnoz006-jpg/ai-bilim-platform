@@ -81,8 +81,8 @@ en:{subtitle:"Multilingual AI tutor for grades 1–11",settings:"Lesson settings
 const $=id=>document.getElementById(id);let lastAnswer="";  
 for(let i=1;i<=11;i++)$("grade").add(new Option(i+"-sinf",i));  
 function addMsg(text,who="bot"){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("messages").appendChild(d);$("messages").scrollTop=$("messages").scrollHeight;return d}  
-function updateLanguage(){$("kaa-flag").style.display =
-  $("language").value === "kaa" ? "inline-block" : "none";$("subtitle").textContent=c.subtitle;$("settingsTitle").textContent=c.settings;$("langLabel").textContent=c.lang;$("gradeLabel").textContent=c.grade;$("subjectLabel").textContent=c.subject;$("listenLabel").textContent=c.listen;$("sideHint").textContent=c.hint;$("welcome").textContent=c.welcome;$("send").textContent=c.send;$("question").placeholder=c.placeholder;$("micLabel").textContent=c.mic;$("readLabel").textContent=c.read;$("notice").textContent=c.notice;$("status").textContent=c.demo;$("subject").replaceChildren(...c.subjects.map(s=>new Option(s,s)));}  
+function updateLanguage(){
+  $("subtitle").textContent=c.subtitle;$("settingsTitle").textContent=c.settings;$("langLabel").textContent=c.lang;$("gradeLabel").textContent=c.grade;$("subjectLabel").textContent=c.subject;$("listenLabel").textContent=c.listen;$("sideHint").textContent=c.hint;$("welcome").textContent=c.welcome;$("send").textContent=c.send;$("question").placeholder=c.placeholder;$("micLabel").textContent=c.mic;$("readLabel").textContent=c.read;$("notice").textContent=c.notice;$("status").textContent=c.demo;$("subject").replaceChildren(...c.subjects.map(s=>new Option(s,s)));}  
 $("language").addEventListener("change",updateLanguage);updateLanguage();  
 function speak(text){if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const map={uz:"uz-UZ",kaa:"kaa",ru:"ru-RU",tr:"tr-TR",en:"en-US"};u.lang=map[$("language").value];window.speechSynthesis.speak(u)}  
 $("speakWelcome").onclick=()=>speak(copy[$("language").value].welcome);  
