@@ -8,8 +8,13 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 app.use(express.json({ limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
+
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 const client = process.env.OPENAI_API_KEY
   ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
@@ -22,7 +27,9 @@ app.get("/api/health", (_req, res) => {
 const languageNames = {
   uz: "o‘zbek tilida",
   kaa: "qoraqalpoq tilida",
-  ru: "rus tilida"
+  ru: "rus tilida",
+  tr: "turk tilida",
+  en: "ingliz tilida"
 };
 
 app.post("/api/tutor", async (req, res) => {
